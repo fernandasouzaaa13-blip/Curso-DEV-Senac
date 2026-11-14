@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 public class BibliotecaModel {
 
-    public void inserir(String titulo, String plataforma, String genero, Double nota) {
+    public void inserir(String titulo, String plataforma, String genero, double nota) {
         //os? sãp "buracos" que serão preenchidos logo abaixo
         String sql = "INSERT INTO DadosBiblioteca"
                 + "(titulo, plataforma, genero, nota) "
@@ -21,12 +21,12 @@ public class BibliotecaModel {
             Connection con = Conexao.conectar();
             //prepara o comando SQL
             PreparedStatement ps = con.prepareStatement(sql);
-            //preenche cada? na ordem (1,2,3) com os parâmetros recebidos
+            //preenche cada ? na ordem (1,2,3) com os parâmetros recebidos
             ps.setString(1, titulo);
             ps.setString(2, plataforma);
             ps.setString(3, genero);
             ps.setDouble(4, nota);
-            //executa o comando (INSERT,UPDATE e DELETE usam executeUpdate)
+            //executa o comando
             ps.executeUpdate();
             ps.close();
             con.close();
@@ -35,7 +35,7 @@ public class BibliotecaModel {
         }
     }
 
-    public String atualizar(int id, String titulo, String plataforma, String genero, Double nota) {
+    public String atualizar(int id, String titulo, String plataforma, String genero, double nota) {
         String sql = "UPDATE DadosBiblioteca SET titulo = ?, plataforma = ?, genero = ?, nota=? WHERE id = ?";
 
         try {

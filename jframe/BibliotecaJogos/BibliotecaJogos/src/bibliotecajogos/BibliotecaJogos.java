@@ -24,19 +24,23 @@ public class BibliotecaJogos {
         FlatDarculaLaf.setup();
         //FlatDarkLaf.setup();
         //FlatLightLaf.setup();
-        //Cantos arredondados e componentes em geral
+        
+        //Cantos e componentes em geral arredondados
         UIManager.put("Button.arc", 12);
         UIManager.put("Component.arc", 12);
         UIManager.put("TextComponent.arc", 12);
-        //Cor de destaque (foco,seleção):azul SENAC
+        
+        //Cor de destaque
         UIManager.put("Component.focusColor", new Color(0, 76, 148));
-        //Tabela:linhas mais altas e cabecalho azul com texto branco
+        
+        //Tabela
         UIManager.put("Table.rowHeight", 28);
-        UIManager.put("TableHeader.background", new Color(102,51,255));
+        UIManager.put("TableHeader.background", new Color(102,102,255));
         UIManager.put("TableHeader.foreground", Color.WHITE);
-        UIManager.put("Table.selectionBackground", new Color(214, 230, 245));
+        UIManager.put("Table.selectionBackground", new Color(44,68,115));
         UIManager.put("Table.selectionForeground", Color.BLACK);
-        //TODO code application logic here
+        
+        
         TelaBiblioteca tela = new TelaBiblioteca();
         tela.setVisible(true);
     }

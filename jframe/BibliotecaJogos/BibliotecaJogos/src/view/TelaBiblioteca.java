@@ -11,45 +11,48 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 
-public class TelaBiblioteca extends javax.swing.JFrame {
+  
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaBiblioteca.class.getName());
+    public class TelaBiblioteca extends javax.swing.JFrame {
 
-    /**
-     * Creates new form TelaBiblioteca
-     */
-    public TelaBiblioteca() {
-        initComponents();
-        TableBiblioteca.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);//desliga o ajuste automático
-        TableBiblioteca.getColumnModel().getColumn(0).setPreferredWidth(20);//ID
-        TableBiblioteca.getColumnModel().getColumn(1).setPreferredWidth(200);//Titulo
-        TableBiblioteca.getColumnModel().getColumn(2).setPreferredWidth(200);//Plataforma
-        TableBiblioteca.getColumnModel().getColumn(3).setPreferredWidth(80);//Genero
-        TableBiblioteca.getColumnModel().getColumn(4).setPreferredWidth(80);//Nota
-        carregarTabela();
-    }
+        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaBiblioteca.class.getName());
 
-    private void carregarTabela() {
-        DefaultTableModel modelo = (DefaultTableModel) TableBiblioteca.getModel();//modelo da tabela
-        modelo.setRowCount(0); // apaga as linhas atuais
-        BibliotecaModel carregar = new BibliotecaModel();
-        ArrayList<Object[]> linhas = carregar.listarTodos(); //pede ao model
-        for (Object[] linha : linhas) { // adiciona cada linha
-            modelo.addRow(linha);
+        /**
+         * Creates new form TelaBiblioteca
+         */
+        public TelaBiblioteca() {
+            initComponents();
+            TableBiblioteca.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);//desliga o ajuste automático
+            TableBiblioteca.getColumnModel().getColumn(0).setPreferredWidth(250);//ID
+            TableBiblioteca.getColumnModel().getColumn(1).setPreferredWidth(1000);//Titulo
+            TableBiblioteca.getColumnModel().getColumn(2).setPreferredWidth(1000);//Plataforma
+            TableBiblioteca.getColumnModel().getColumn(3).setPreferredWidth(350);//Genero
+            TableBiblioteca.getColumnModel().getColumn(4).setPreferredWidth(250);//Nota
+            //Carregando a tabela ao iniciar
+            carregarTabela();
         }
 
-    }
+        private void carregarTabela() {
+            DefaultTableModel modelo = (DefaultTableModel) TableBiblioteca.getModel();//modelo da tabela
+            modelo.setRowCount(0); // apaga as linhas atuais
+            BibliotecaModel carregar = new BibliotecaModel();
+            ArrayList<Object[]> linhas = carregar.listarTodos(); //pede ao model
+            for (Object[] linha : linhas) { // adiciona cada linha
+                modelo.addRow(linha);
+            }
 
-    private void LimparCampos() {
-        txtID.setText("");
-        txtTitulo.setText("");
-        txtPlataforma.setText("");
-        txtGenero.setText("");
-        txtNota.setText("");
+        }
 
-    }
+        private void LimparCampos() {
+            txtID.setText("");
+            txtTitulo.setText("");
+            txtPlataforma.setText("");
+            txtGenero.setText("");
+            txtNota.setText("");
 
-    @SuppressWarnings("unchecked")
+        }
+
+        @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -73,8 +76,8 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         pnlLinha = new javax.swing.JPanel();
         btnCadastro = new javax.swing.JButton();
         btnAlterar = new javax.swing.JButton();
-        btnLimpar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
+        btnLimpar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
 
@@ -83,31 +86,46 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        pnlPrincipal.setBackground(new java.awt.Color(51, 0, 153));
+        pnlPrincipal.setBackground(new java.awt.Color(35, 53, 90));
         pnlPrincipal.setPreferredSize(new java.awt.Dimension(900, 700));
         pnlPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        pnlDados.setBackground(new java.awt.Color(102, 51, 255));
+        pnlDados.setBackground(new java.awt.Color(44, 68, 115));
 
         lblID.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblID.setForeground(new java.awt.Color(255, 255, 255));
+        lblID.setForeground(new java.awt.Color(128, 152, 200));
         lblID.setText("ID");
 
+        txtID.setBackground(new java.awt.Color(34, 56, 100));
+        txtID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(82, 104, 149)));
+
         lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setForeground(new java.awt.Color(128, 152, 200));
         lblTitulo.setText("Titulo");
 
+        txtTitulo.setBackground(new java.awt.Color(57, 84, 137));
+        txtTitulo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(82, 104, 149)));
+
         lblNota.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblNota.setForeground(new java.awt.Color(255, 255, 255));
+        lblNota.setForeground(new java.awt.Color(128, 152, 200));
         lblNota.setText("Nota(0 a 10)");
 
+        txtNota.setBackground(new java.awt.Color(57, 84, 137));
+        txtNota.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(82, 104, 149)));
+
         lblPlataforma.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblPlataforma.setForeground(new java.awt.Color(255, 255, 255));
+        lblPlataforma.setForeground(new java.awt.Color(128, 152, 200));
         lblPlataforma.setText("Plataforma");
 
+        txtPlataforma.setBackground(new java.awt.Color(57, 84, 137));
+        txtPlataforma.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(82, 104, 149)));
+
         lblGenero.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblGenero.setForeground(new java.awt.Color(255, 255, 255));
+        lblGenero.setForeground(new java.awt.Color(128, 152, 200));
         lblGenero.setText("Gênero");
+
+        txtGenero.setBackground(new java.awt.Color(57, 84, 137));
+        txtGenero.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(82, 104, 149)));
 
         javax.swing.GroupLayout pnlDadosLayout = new javax.swing.GroupLayout(pnlDados);
         pnlDados.setLayout(pnlDadosLayout);
@@ -124,7 +142,7 @@ public class TelaBiblioteca extends javax.swing.JFrame {
                         .addGroup(pnlDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblTitulo)
                             .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
                         .addGroup(pnlDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblNota)
                             .addComponent(txtNota, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -149,22 +167,23 @@ public class TelaBiblioteca extends javax.swing.JFrame {
                     .addComponent(lblNota))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNota, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblGenero, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(lblPlataforma))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlDadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtPlataforma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtGenero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtPlataforma, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtGenero, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(21, 21, 21))
         );
 
-        pnlPrincipal.add(pnlDados, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, 650, 180));
+        pnlPrincipal.add(pnlDados, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, 660, 180));
 
+        TableBiblioteca.setBackground(new java.awt.Color(44, 68, 115));
         TableBiblioteca.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -192,12 +211,13 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(TableBiblioteca);
 
-        pnlPrincipal.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 270, 650, 200));
+        pnlPrincipal.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 270, 660, 200));
 
-        pnlLateral.setBackground(new java.awt.Color(0, 0, 0));
+        pnlLateral.setBackground(new java.awt.Color(25, 37, 62));
         pnlLateral.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblGAME.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblGAME.setForeground(new java.awt.Color(0, 204, 204));
         lblGAME.setText("GAME");
         pnlLateral.add(lblGAME, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, -1, -1));
 
@@ -205,7 +225,7 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         lblHUB.setText("HUB");
         pnlLateral.add(lblHUB, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 50, -1, -1));
 
-        pnlLinha.setBackground(new java.awt.Color(0, 0, 204));
+        pnlLinha.setBackground(new java.awt.Color(44, 68, 115));
 
         javax.swing.GroupLayout pnlLinhaLayout = new javax.swing.GroupLayout(pnlLinha);
         pnlLinha.setLayout(pnlLinhaLayout);
@@ -227,26 +247,26 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         btnCadastro.addActionListener(this::btnCadastroActionPerformed);
         pnlLateral.add(btnCadastro, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 140, 35));
 
-        btnAlterar.setBackground(new java.awt.Color(51, 0, 153));
+        btnAlterar.setBackground(new java.awt.Color(102, 102, 255));
         btnAlterar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAlterar.setForeground(new java.awt.Color(255, 255, 255));
         btnAlterar.setText("Alterar");
         btnAlterar.addActionListener(this::btnAlterarActionPerformed);
         pnlLateral.add(btnAlterar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 200, 140, 35));
 
-        btnLimpar.setBackground(new java.awt.Color(0, 51, 153));
-        btnLimpar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnLimpar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpar.setText("Limpar");
-        btnLimpar.addActionListener(this::btnLimparActionPerformed);
-        pnlLateral.add(btnLimpar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, 140, 35));
-
-        btnExcluir.setBackground(new java.awt.Color(204, 0, 204));
+        btnExcluir.setBackground(new java.awt.Color(255, 102, 204));
         btnExcluir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnExcluir.setForeground(new java.awt.Color(255, 255, 255));
         btnExcluir.setText("Excluir");
         btnExcluir.addActionListener(this::btnExcluirActionPerformed);
         pnlLateral.add(btnExcluir, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, 140, 35));
+
+        btnLimpar.setBackground(new java.awt.Color(50, 84, 151));
+        btnLimpar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLimpar.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpar.setText("Limpar");
+        btnLimpar.addActionListener(this::btnLimparActionPerformed);
+        pnlLateral.add(btnLimpar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, 140, 35));
 
         pnlPrincipal.add(pnlLateral, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, 490));
 
@@ -256,7 +276,7 @@ public class TelaBiblioteca extends javax.swing.JFrame {
         pnlPrincipal.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 10, 260, 30));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel2.setForeground(new java.awt.Color(128, 152, 200));
         jLabel2.setText("clique em um jogo da tabela para editar");
         pnlPrincipal.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 50, -1, -1));
 
@@ -280,10 +300,10 @@ public class TelaBiblioteca extends javax.swing.JFrame {
                 null,
                 "Cadastro realizado com sucesso!",
                 "Sucesso",
-                JOptionPane.INFORMATION_MESSAGE);
-        //Limpar as caixas de texto
+                JOptionPane.INFORMATION_MESSAGE
+        );
+        
         LimparCampos();
-        //Carregando a tabela ao iniciar
         carregarTabela();
     }//GEN-LAST:event_btnCadastroActionPerformed
 
@@ -305,11 +325,39 @@ public class TelaBiblioteca extends javax.swing.JFrame {
                 null,
                 resposta, "Sucesso",
                 JOptionPane.INFORMATION_MESSAGE);
-        //Limpar as caixas de texto
+        
         LimparCampos();
-        //Carregando a tabela ao iniciar
         carregarTabela();
     }//GEN-LAST:event_btnAlterarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        if (txtID.getText().equals("")) {
+            //mostra uma msg na Tela que foi gravado
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Favor Selecionar um Registro ",
+                    "Sucesso",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            int id = Integer.parseInt(txtID.getText().trim());
+
+            //Criando o Objeto para ter acesso aos métodos CRUD e atributos
+            BibliotecaModel excluir = new BibliotecaModel();
+            String resposta = excluir.excluir(id);
+
+            //mostra uma msg na Tela que foi gravado
+            JOptionPane.showMessageDialog(
+                    null,
+                    resposta,
+                    "Sucesso",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            
+            LimparCampos();
+            carregarTabela();
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
         LimparCampos();
@@ -348,53 +396,30 @@ public class TelaBiblioteca extends javax.swing.JFrame {
 
     }//GEN-LAST:event_TableBibliotecaMouseClicked
 
-    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-      if (txtID.getText().equals("")) {
-            //mostra uma msg na Tela que foi gravado
-            JOptionPane.showMessageDialog(
-                    null,
-                    "Favor Selecionar um Registro ",
-                    "Sucesso",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-        } else {
-            Integer id = Integer.parseInt(txtID.getText().trim());
-
-            //Criando o Objeto para ter acesso aos métodos CRUD e atributos
-        BibliotecaModel age = new BibliotecaModel();
-            String resposta = age.excluir(id);
-
-            //mostra uma msg na Tela que foi gravado
-            JOptionPane.showMessageDialog(
-                    null,
-                    resposta,
-                    "Sucesso",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-
-            //Limpar as caixas de Texto
-            LimparCampos();
-
-            //Carregando a tabela ao iniciar
-            carregarTabela();
-        }
-    }//GEN-LAST:event_btnExcluirActionPerformed
-
         /**
          * @param args the command line arguments
          */
-
+    public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
-       
-    public static void main(String args[]) {
-            /* Create and display the form */
-            java.awt.EventQueue.invokeLater(
-                    () -> new TelaBiblioteca().setVisible(true));
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater (() -> new TelaBiblioteca().setVisible(true));
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable TableBiblioteca;
